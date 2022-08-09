@@ -14,7 +14,7 @@ At least for now, these menus are immutable after creation.
 One way around this would be to first remove and then recreate a menu to change its values.    
   
 When the user interacts with such a menu, a JSON string containing the actions will be sent to `sender`.  
-Using the previously designated `id`, a pseudo-callback function can be created to react accordingly.
+Using the previously designated `context`, a pseudo-callback function can be created to react accordingly.
 
 ### Syntax
 
@@ -34,7 +34,7 @@ The JSON object should look like this:
 ```
 {
     "sender": "your-script-name-here",
-    "id": "my-super-unique-id",
+    "context": "my-super-unique-id",
     "command": "createmenu",
     "arguments": {
         "menuName": "My Awesome Menu",
@@ -62,7 +62,7 @@ The user pressed enter on "Option 1":
 ```
 {
     "sender": "easympv",
-    "id": "my-super-unique-id",
+    "context": "my-super-unique-id",
     "data": {
         "event": "enter",
         "action": "option1"
@@ -82,14 +82,14 @@ It will only work if the `sender` is also the owner of the menu.
 |---|---|
 |`removemenu`|None (empty object)|
 
-The menu is not identified by its name, but rather by its associated owner (`sender`) and `id`.
+The menu is not identified by its name, but rather by its associated owner (`sender`) and `context`.
 
 ### Example Request
 This would remove the menu we created in the previous example.
 ```
 {
     "sender": "your-script-name-here",
-    "id": "my-super-unique-id",
+    "context": "my-super-unique-id",
     "command": "removemenu",
     "arguments": {}
 }
