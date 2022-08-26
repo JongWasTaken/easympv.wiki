@@ -12,9 +12,46 @@ Let's fill in the blanks:
 `mp.commandv("script-message-to","easympv","json",JSON.stringify(REQUEST_OBJECT_GOES_HERE));`
  - As you can see, the recipient is simply `easympv`. It is possible for plugins to set custom names, but by default it is just the script name.
  - easympv uses the first data argument as a message type. Currently only `json` is implemented. This is because easympv _might_ add another, lua-friendlier message type down the line.  
- - Finally, a JSON string containing the actual request. See the examples below for more information.
+ - Finally, a JSON string containing the actual request.  
 
+A request generally looks like this:  
+```
+{
+    "sender": "YOUR_SCRIPT_NAME_GOES_HERE",
+    "context": "ID_GOES_HERE",
+    "command": "COMMAND_GOES_HERE",
+    "arguments": {
+        "some": "data",
+        [...]
+    }
+}
+```
+`arguments` can also be an empty object.  
+See the examples below for more information.  
+  
 For more information on `script-message-to` read the [official mpv documentation](https://github.com/mpv-player/mpv/blob/master/DOCS/man/input.rst#input-commands-that-are-possibly-subject-to-change) (CTRL+F for it).
+
+# Handling Responses
+easympv responds the same way it expects requests, that is `TARGET`,`json`,`JSON_RESPONSE`.  
+In order to handle this, register a script message for `json`:  
+`mp.register_script_message("json", HANDLER_FUNCTION_GOES_HERE);`  
+The handler function takes one argument, which will be the `JSON_RESPONSE`.  
+Note that it will be in string form, so you probably want to `JSON.parse()` it.  
+  
+Now for the actual structure of a generic JSON_RESPONSE:  
+```
+{
+    "result": STATUS_GOES_HERE,
+    "context": ID_GOES_HERE
+}
+```  
+`result` will be one of these strings:  
+ - `success`, your request was processed correctly
+ - `error`, something is wrong with your request (or you found an easympv bug)  
+  
+`context` is copied from the request. This is so you can match request and response.  
+
+Keep in mind that this is just the generic response, depending on the actual command the response might look a bit different.
 
 # Commands
 List of implemented commands:
@@ -73,7 +110,8 @@ The JSON object should look like this:
         ]
     }
 }
-```
+```  
+The `sender` will receive an immediate generic response.
 
 ### Example Response
 The user pressed enter on "Option 1":
