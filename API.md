@@ -4,7 +4,7 @@ A plugin (we will refer to this as `sender`) sends a request to easympv and rece
 
 # Sending Requests
 The basic command looks like this:  
-`mp.commandv("script-message-to",TARGET,DATA1,DATA2[,DATAn...]);`
+`mp.commandv("script-message-to",TARGET,DATA1,DATA2[,DATAn...]);`  
 Where `TARGET` is the recipient.
 The `DATA` arguments are completely arbitrary and are chosen by the recipient.
   
