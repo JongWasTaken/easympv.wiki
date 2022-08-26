@@ -2,6 +2,20 @@ easympv features an JSON-based API which can be used by other mpv plugins to acc
 The way this works is similar to APIs on the web.  
 A plugin (we will refer to this as `sender`) sends a request to easympv and receives a response, where requests and responses are matched by a `context`.
 
+# Sending Requests
+The basic command looks like this:  
+`mp.commandv("script-message-to",TARGET,DATA1,DATA2[,DATAn...]);`
+Where `TARGET` is the recipient.
+The `DATA` arguments are completely arbitrary and are chosen by the recipient.
+  
+Let's fill in the blanks:  
+`mp.commandv("script-message-to","easympv","json",JSON.stringify(REQUEST_OBJECT_GOES_HERE));`
+ - As you can see, the recipient is simply `easympv`. It is possible for plugins to set custom names, but by default it is just the script name.
+ - easympv uses the first data argument as a message type. Currently only `json` is implemented. This is because easympv _might_ add another, lua-friendlier message type down the line.  
+ - Finally, a JSON string containing the actual request. See the examples below for more information.
+
+For more information on `script-message-to` read the [official mpv documentation](https://github.com/mpv-player/mpv/blob/master/DOCS/man/input.rst#input-commands-that-are-possibly-subject-to-change) (CTRL+F for it).
+
 # Commands
 List of implemented commands:
 |Command|
