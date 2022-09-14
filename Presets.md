@@ -1,6 +1,6 @@
 easympv allows you to add custom entries to the shader and colorpreset selection menus.  
 Edit the file `easympv.json` located in the mpv config root directory (open via `Menu -> Preferences -> Open config folder`) to make changes.  
-After you finish editing the file, select `Menu -> Preferences -> Reload config` to see your changes.  
+After you finish editing the file, select `Menu -> Preferences -> Reload config` to see your changes (restart mpv if that does not work).  
   
 easympv already uses such a file [internally](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json), so you can use that as an example.  
 
