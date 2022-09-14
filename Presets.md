@@ -104,3 +104,22 @@ For example, this is an internal color preset entry used in easympv:
 ```
   
 For more examples, check the internal [`Presets.json`](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json).
+
+# Adding images
+_You probably shouldn't add any images._
+
+Example:
+```
+...
+    "images": [
+        {
+            "data": {
+                "file": "4warning.bmp",
+                "height": 82,
+                "offset": 122,
+                "width": 90
+            }
+        }
+    ]
+...
+```
