@@ -106,7 +106,7 @@ For example, this is an internal color preset entry used in easympv:
 For more examples, check the internal [`Presets.json`](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json).
 
 # Adding images
-_You probably shouldn't add any images._
+_(You probably shouldn't add any images.)_
 
 Example:
 ```
@@ -123,3 +123,6 @@ Example:
     ]
 ...
 ```
+  
+`file` is the filename in `~~/images/`.  
+`height`, `width` and `offset` can be omitted if unknown. In that case easympv will attempt to use system tools to get them, which might fail.  
