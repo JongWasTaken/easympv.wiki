@@ -33,8 +33,8 @@ For more information on `script-message-to` read the [official mpv documentation
 
 # Handling Responses
 easympv responds the same way it expects requests, that is `TARGET`,`json`,`JSON_RESPONSE`.  
-In order to handle this, register a script message for `json`:  
-`mp.register_script_message("json", HANDLER_FUNCTION_GOES_HERE);`  
+In order to handle this, register a script message for `easympv-response`:  
+`mp.register_script_message("easympv-response", HANDLER_FUNCTION_GOES_HERE);`  
 The handler function takes one argument, which will be the `JSON_RESPONSE`.  
 Note that it will be in string form, so you probably want to `JSON.parse()` it.  
   
