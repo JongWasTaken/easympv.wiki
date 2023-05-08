@@ -1,8 +1,13 @@
-easympv allows you to add custom entries to the shader and colorpreset selection menus.  
+# Introduction
+easympv allows you to add custom data, such as entries to the shader and colorpreset selection menus.  
 Edit the file `easympv.json` located in the mpv config root directory (open via `Menu -> Preferences -> Open config folder`) to make changes.  
-After you finish editing the file, select `Menu -> Preferences -> Reload config` to see your changes (restart mpv if that does not work).  
+After you finish editing the file, select `Menu -> Preferences -> Reload config` to see your changes.  
+If that does not work, select `Menu -> Preferences -> Development Options -> Restart mpv in place`.  
   
 easympv already uses such a file [internally](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json), so you can use that as an example.  
+
+> :warning: **Important**: Once generated, `easympv.json` will not be written to by easympv.  
+This means that _if_ more keys are supported in the future, you will either have to add those yourself or remove the file completely to generate it again. 
 
 # Structure
 easympv will generate a basic `easympv.json` file if it does not exist already.
@@ -10,21 +15,25 @@ easympv will generate a basic `easympv.json` file if it does not exist already.
 By default, its contents look like this:
 ```
 {
-    "_comment": "For more information please visit the wiki: https://github.com/JongWasTaken/easympv/wiki/Presets",
+    "_comment": "This file is intended to be edited by the user. See https://github.com/JongWasTaken/easympv/wiki/Presets for more information.",
+    "shadersets": {},
     "colorpresets": {},
-    "images": [],
-    "shadersets": {}
+    "fileextensions": [],
+    "hints": [],
+    "images": []
 }
 ```
 `_comment` will not be read by easympv, its purpose is just to link the reader to this page.  
+`shadersets` is where you can add new shader sets. See below for more information.  
 `colorpresets` is where you can add new color presets. See below for more information.  
+`fileextensions` lets you whitelist file extensions that can be selected with the File Browser. See below for more information.  
+`hints` might get removed in the future. For now, there will be no documentation for this key.  
 `images` lets you register more images to the ImageOSD module. You should probably ignore it.  
-`shadersets` is where you can add new shader sets. See below for more information.
 
 # Adding shader sets
 
 The basic structure is just this:  
-`"NAME_OF_SHADER_SET": ["FILE1","FILE2","FILEN..."]`  
+`"NAME_OF_SHADER_SET": ["FILE1","FILE2","FILEn..."]`  
 A named array containing the names of the shader files.  
   
 The order of these filenames is the load order, or the order in which these shaders get applied.  
@@ -85,7 +94,7 @@ The basic structure of a color preset looks like this:
     "sharpen": NUMBER
 }
 ```
-Where `NUMBER` can be both a positive or negative float value.  
+Where `NUMBER` can be both a positive or negative decimal number.  
   
 For example, this is an internal color preset entry used in easympv:  
 ```
@@ -105,6 +114,21 @@ For example, this is an internal color preset entry used in easympv:
   
 For more examples, check the internal [`Presets.json`](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json).
 
+# Whitelisting file types
+
+Example:  
+```
+    "fileextensions": [
+        { "type": "audio", "name": "AC-3 Audio", "extension": ".ac3" },
+    ]
+```
+
+`type` should be one of these four values: `video`,`audio`,`image`,`subtitle`.  
+`name` is just the fancy name of the file extension, and can technically be left empty (but not removed).  
+`extension` is the actual file extension. Don't forget the dot!  
+
+For more examples, check the internal [`Presets.json`](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json).
+
 # Adding images
 _(You probably shouldn't add any images.)_
 
@@ -113,12 +137,10 @@ Example:
 ...
     "images": [
         {
-            "data": {
-                "file": "4warning.bmp",
-                "height": 82,
-                "offset": 122,
-                "width": 90
-            }
+            "file": "4warning.bmp",
+            "height": 82,
+            "offset": 122,
+            "width": 90
         }
     ]
 ...
@@ -126,3 +148,5 @@ Example:
   
 `file` is the filename in `~~/images/`.  
 `height`, `width` and `offset` can be omitted if unknown. In that case easympv will attempt to use system tools to get them, which might fail.  
+
+For more examples, check the internal [`Presets.json`](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json).
