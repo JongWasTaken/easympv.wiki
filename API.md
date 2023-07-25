@@ -1,5 +1,5 @@
 # Introduction
-easympv features an JSON-based API which can be used by other mpv plugins to access easympv features.
+easympv features a JSON-based API which can be used by other mpv plugins to access easympv features.
 The way this works is similar to APIs on the web.  
 A plugin (we will refer to this as `sender`) sends a request to easympv and receives a response, where requests and responses are matched by a `context`.
 
