@@ -19,7 +19,6 @@ By default, its contents look like this:
     "shadersets": {},
     "colorpresets": {},
     "fileextensions": [],
-    "hints": [],
     "images": []
 }
 ```
@@ -27,7 +26,6 @@ By default, its contents look like this:
 `shadersets` is where you can add new shader sets. See below for more information.  
 `colorpresets` is where you can add new color presets. See below for more information.  
 `fileextensions` lets you whitelist file extensions that can be selected with the File Browser. See below for more information.  
-`hints` might get removed in the future. For now, there will be no documentation for this key.  
 `images` lets you register more images to the ImageOSD module. You should probably ignore it.  
 
 # Adding shader sets
