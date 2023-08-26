@@ -113,7 +113,10 @@ For example, this is an internal color preset entry used in easympv:
 For more examples, check the internal [`Presets.json`](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json).
 
 # Whitelisting file types
-
+easympv already ships with a list of all mpv-supported file types (probably).  
+If you find one missing, you can use this to add it.  
+In that case, i would appreciate if you could open an issue so that i can add the file type to easympv properly.  
+  
 Example:  
 ```
     "fileextensions": [
@@ -122,10 +125,10 @@ Example:
 ```
 
 `type` should be one of these four values: `video`,`audio`,`image`,`subtitle`.  
-`name` is just the fancy name of the file extension, and can technically be left empty (but not removed).  
+`name` is just the pretty name of the file extension, and can technically be left empty (but not removed).  
 `extension` is the actual file extension. Don't forget the dot!  
 
-For more examples, check the internal [`Presets.json`](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json).
+For more examples, as well as a list of all currently supported file types, check the internally used [`Presets.json`](https://github.com/JongWasTaken/easympv/blob/master/scripts/easympv/Presets.json).
 
 # Adding images
 _(You probably shouldn't add any images.)_
